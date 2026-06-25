@@ -1,0 +1,550 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>李海涛 — 个人IP</title>
+<style>
+  /* ===== Reset & Base ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    background: #080808;
+    color: #d4d0c8;
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* ===== Scrollbar ===== */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #0a0a0a; }
+  ::-webkit-scrollbar-thumb { background: #3a3530; border-radius: 2px; }
+
+  /* ===== Typography ===== */
+  .serif { font-family: "Noto Serif SC", "SimSun", "STSong", "FangSong", Georgia, serif; }
+
+  /* ===== Navigation ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 16px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.4s, backdrop-filter 0.4s;
+  }
+  nav.scrolled { background: rgba(8,8,8,0.85); backdrop-filter: blur(20px); }
+  .nav-logo { font-size: 18px; font-weight: 700; letter-spacing: 2px; color: #c9a96e; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: #8a8578; transition: color 0.3s; }
+  .nav-links a:hover { color: #c9a96e; }
+
+  /* ===== Section Common ===== */
+  section { padding: 100px 40px; max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    display: inline-block; font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: #c9a96e; margin-bottom: 16px; border-bottom: 1px solid rgba(201,169,110,0.3); padding-bottom: 6px;
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 0 40px; overflow: hidden;
+  }
+  .hero-canvas { position: absolute; inset: 0; z-index: 0; }
+  .hero-content { position: relative; z-index: 1; text-align: center; max-width: 720px; }
+  .hero-pre { font-size: 12px; letter-spacing: 4px; color: #c9a96e; margin-bottom: 24px; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(48px, 8vw, 88px); font-weight: 900; line-height: 1.1; color: #f0ece4; letter-spacing: 4px; }
+  .hero h1 .highlight { color: #c9a96e; }
+  .hero-desc {
+    margin-top: 28px; font-size: 16px; color: #8a8578; max-width: 480px; margin-left: auto; margin-right: auto;
+    letter-spacing: 1px; line-height: 1.8;
+  }
+  .hero-cta {
+    display: inline-block; margin-top: 40px; padding: 14px 40px;
+    border: 1px solid #c9a96e; color: #c9a96e; font-size: 13px; letter-spacing: 3px;
+    transition: all 0.3s; cursor: pointer;
+  }
+  .hero-cta:hover { background: #c9a96e; color: #080808; }
+  .scroll-hint {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: #4a4540; font-size: 10px; letter-spacing: 2px; animation: float 2s ease-in-out infinite;
+  }
+  .scroll-hint span { width: 1px; height: 32px; background: #4a4540; }
+  @keyframes float { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+
+  /* ===== About ===== */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .about-text h2 { font-size: 32px; font-weight: 700; color: #f0ece4; margin-bottom: 24px; }
+  .about-text p { color: #8a8578; font-size: 15px; margin-bottom: 16px; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .stat { padding: 24px; background: #0f0f0f; border-left: 2px solid #c9a96e; }
+  .stat-num { font-size: 36px; font-weight: 900; color: #c9a96e; }
+  .stat-label { font-size: 12px; color: #5a5550; letter-spacing: 1px; margin-top: 4px; }
+
+  /* ===== Timeline ===== */
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #2a2520; }
+  .timeline-item { position: relative; margin-bottom: 40px; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -44px; top: 6px;
+    width: 9px; height: 9px; border-radius: 50%; background: #c9a96e; border: 2px solid #080808;
+  }
+  .timeline-year { font-size: 13px; color: #c9a96e; letter-spacing: 2px; margin-bottom: 6px; }
+  .timeline-title { font-size: 17px; color: #e0dcd0; font-weight: 600; margin-bottom: 4px; }
+  .timeline-desc { font-size: 14px; color: #6a6560; }
+
+  /* ===== Works ===== */
+  .works-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .work-card {
+    position: relative; aspect-ratio: 16/10; overflow: hidden; cursor: pointer; group: true;
+    background: #0f0f0f; border: 1px solid #1a1a1a; transition: border-color 0.3s;
+  }
+  .work-card:hover { border-color: #c9a96e; }
+  .work-card-bg {
+    position: absolute; inset: 0; background-size: cover; background-position: center;
+    transition: transform 0.5s, opacity 0.5s; opacity: 0.4;
+  }
+  .work-card:hover .work-card-bg { transform: scale(1.05); opacity: 0.6; }
+  .work-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0.2) 60%, rgba(8,8,8,0.1) 100%);
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 24px;
+  }
+  .work-card-tag { font-size: 10px; letter-spacing: 2px; color: #c9a96e; margin-bottom: 6px; }
+  .work-card h3 { font-size: 18px; color: #e0dcd0; font-weight: 600; }
+  .work-card-sub { font-size: 12px; color: #6a6560; margin-top: 4px; }
+
+  /* ===== Video Modal ===== */
+  .video-modal {
+    position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .video-modal.active { opacity: 1; pointer-events: auto; }
+  .video-modal-backdrop {
+    position: absolute; inset: 0; background: rgba(0,0,0,0.92); cursor: pointer;
+  }
+  .video-modal-content {
+    position: relative; width: 90vw; max-width: 1100px; z-index: 1;
+  }
+  .video-modal-close {
+    position: absolute; top: -40px; right: 0; background: none; border: none; color: #8a8578; font-size: 32px; cursor: pointer; transition: color 0.2s; line-height: 1;
+  }
+  .video-modal-close:hover { color: #c9a96e; }
+  .video-modal video {
+    width: 100%; display: block; border-radius: 2px; border: 1px solid #2a2520; background: #000;
+  }
+  .video-modal-title {
+    color: #8a8578; font-size: 13px; text-align: center; margin-top: 12px; letter-spacing: 1px;
+  }
+  .work-card-play {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 48px; height: 48px; border-radius: 50%; border: 2px solid rgba(201,169,110,0.6);
+    background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s; pointer-events: none;
+  }
+  .work-card:hover .work-card-play { opacity: 1; }
+  .work-card-play::after {
+    content: ''; display: block; width: 0; height: 0;
+    border-left: 14px solid #c9a96e; border-top: 8px solid transparent; border-bottom: 8px solid transparent;
+    margin-left: 3px;
+  }
+
+  /* ===== Skills ===== */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+  .skill-item {
+    padding: 28px 20px; background: #0f0f0f; text-align: center;
+    border: 1px solid #1a1a1a; transition: border-color 0.3s;
+  }
+  .skill-item:hover { border-color: #c9a96e; }
+  .skill-icon { font-size: 28px; margin-bottom: 12px; }
+  .skill-name { font-size: 14px; color: #e0dcd0; font-weight: 600; }
+  .skill-level { font-size: 11px; color: #5a5550; margin-top: 6px; }
+
+  /* ===== Contact ===== */
+  .contact-section { text-align: center; }
+  .contact-section h2 { font-size: 32px; color: #f0ece4; margin-bottom: 12px; }
+  .contact-section p { color: #8a8578; margin-bottom: 32px; }
+  .contact-links { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+  .contact-link {
+    padding: 12px 28px; border: 1px solid #2a2520; color: #8a8578;
+    font-size: 13px; letter-spacing: 1px; transition: all 0.3s;
+  }
+  .contact-link:hover { border-color: #c9a96e; color: #c9a96e; }
+
+  /* ===== Footer ===== */
+  footer { text-align: center; padding: 40px; color: #3a3530; font-size: 12px; letter-spacing: 1px; border-top: 1px solid #121212; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { gap: 18px; }
+    .nav-links a { font-size: 11px; }
+    section { padding: 60px 20px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .works-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-links { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="nav">
+  <div class="nav-logo">李海涛</div>
+  <ul class="nav-links">
+    <li><a href="#about">关于</a></li>
+    <li><a href="#works">作品</a></li>
+    <li><a href="#skills">技能</a></li>
+    <li><a href="#contact">联系</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <canvas class="hero-canvas" id="heroCanvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-pre">Visual Creator · Power Engineer · Storyteller</div>
+    <h1>用<span class="highlight">视觉</span><br>讲述故事的人</h1>
+    <p class="hero-desc">
+      二十余年电力生涯，从军营到电网，从工程管理到乡村振兴。镜头之下，技术之上——用AE的粒子、C4D的光影、PR的节奏，构建另一个表达世界。
+    </p>
+    <a href="#works" class="hero-cta">探索作品</a>
+  </div>
+  <div class="scroll-hint"><span></span>SCROLL</div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="section-tag">About</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2 class="serif">电力老兵<br>视觉创作者</h2>
+      <p>
+        李海涛，瑶族，湖南汝城人。1994年投身军旅，1997年入党，1998年踏入电力行业。从满天星电厂的学徒，到水电总公司办公室的协调者，从10KV工程项目的管理者，到安全监察科的主管——二十余年间，电力不仅是职业，更是贯穿生命的脉络。
+      </p>
+      <p>
+        2021年至今，作为驻官亨村乡村振兴工作队队员，将电力专业注入乡村建设。而在职业之外，他用AE、C4D、PR构建了另一个世界：粒子流动、水墨渲染、武侠混剪——视觉创作是他表达热爱的另一种语言。
+      </p>
+    </div>
+    <div class="about-stats">
+      <div class="stat"><div class="stat-num">28</div><div class="stat-label">年电力生涯</div></div>
+      <div class="stat"><div class="stat-num">180+</div><div class="stat-label">视觉作品</div></div>
+      <div class="stat"><div class="stat-num">67+</div><div class="stat-label">AE 工程</div></div>
+      <div class="stat"><div class="stat-num">13+</div><div class="stat-label">C4D 工程</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline -->
+<section id="story">
+  <div class="section-tag">Journey</div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-year">1994 – 1997</div>
+      <div class="timeline-title">军旅生涯</div>
+      <div class="timeline-desc">中国人民解放军服役，锤炼意志与纪律。1997年光荣加入中国共产党。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1998 – 2000</div>
+      <div class="timeline-title">满天星电厂 · 学徒</div>
+      <div class="timeline-desc">以学徒身份叩响电力事业大门，日夜钻研设备构造与运行原理。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2000 – 2013</div>
+      <div class="timeline-title">水电总公司 · 办公室</div>
+      <div class="timeline-desc">十三年行政协调与安全管理，成长为电力系统稳定运行的多面手。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2013 – 2015</div>
+      <div class="timeline-title">电力工程安装公司 · 项目管理</div>
+      <div class="timeline-desc">全程参与电力工程规划、设计、施工与验收，严格把控标准与进度。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2015 – 2019</div>
+      <div class="timeline-title">郴电国际 · 10KV工程项目部</div>
+      <div class="timeline-desc">主导10KV电网建设，协调施工队、政府与居民，保障区域用电稳定。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2019 – 2021</div>
+      <div class="timeline-title">安全监察科 · 主管</div>
+      <div class="timeline-desc">完善安全管理制度，常态化隐患排查，助力连续多年安全生产零事故。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2021 – 至今</div>
+      <div class="timeline-title">官亨村 · 乡村振兴工作队</div>
+      <div class="timeline-desc">依托电力专业推进农网改造，为特色产业发展注入动力。同时深耕视觉创作。</div>
+    </div>
+  </div>
+</section>
+
+<!-- Works -->
+<div class="video-modal" id="videoModal">
+  <div class="video-modal-backdrop" id="modalBackdrop"></div>
+  <div class="video-modal-content">
+    <button class="video-modal-close" id="modalClose">&times;</button>
+    <video id="modalVideo" controls playsinline></video>
+    <div class="video-modal-title" id="modalTitle"></div>
+  </div>
+</div>
+<section id="works">
+  <div class="section-tag">Portfolio</div>
+  <div class="works-grid">
+    <div class="work-card" data-video="沧海一声笑（混剪）.mp4" data-title="沧海一声笑 · MV混剪" onclick="openVideo(this)">
+      <div class="work-card-bg" style="background: linear-gradient(135deg, #1a1520 0%, #0d1820 50%, #1a1010 100%);"></div>
+      <div class="work-card-play"></div>
+      <div class="work-card-overlay">
+        <div class="work-card-tag">MV 混剪</div>
+        <h3>沧海一声笑</h3>
+        <div class="work-card-sub">武侠电影混剪 · 致敬经典</div>
+      </div>
+    </div>
+    <div class="work-card" data-video="铁血丹心MV(完整版).mp4" data-title="铁血丹心 · MV混剪" onclick="openVideo(this)">
+      <div class="work-card-bg" style="background: linear-gradient(135deg, #0d1820 0%, #101a20 50%, #0a1518 100%);"></div>
+      <div class="work-card-play"></div>
+      <div class="work-card-overlay">
+        <div class="work-card-tag">MV 混剪</div>
+        <h3>铁血丹心</h3>
+        <div class="work-card-sub">完整版 MV · 武侠情怀</div>
+      </div>
+    </div>
+    <div class="work-card" data-video="水墨片头(镜头1).mp4" data-title="水墨片头 · AE粒子模拟" onclick="openVideo(this)">
+      <div class="work-card-bg" style="background: linear-gradient(135deg, #181210 0%, #151008 50%, #1a1410 100%);"></div>
+      <div class="work-card-play"></div>
+      <div class="work-card-overlay">
+        <div class="work-card-tag">水墨特效</div>
+        <h3>水墨片头</h3>
+        <div class="work-card-sub">传统水墨 · AE 粒子模拟</div>
+      </div>
+    </div>
+    <div class="work-card" data-video="建筑生长动画.mp4" data-title="建筑生长动画 · C4D" onclick="openVideo(this)">
+      <div class="work-card-bg" style="background: linear-gradient(135deg, #101820 0%, #0a1220 50%, #10141a 100%);"></div>
+      <div class="work-card-play"></div>
+      <div class="work-card-overlay">
+        <div class="work-card-tag">C4D 动画</div>
+        <h3>建筑生长动画</h3>
+        <div class="work-card-sub">程序化建模 · 动态生长</div>
+      </div>
+    </div>
+    <div class="work-card" data-video="form流体粒子+配乐.mp4" data-title="Form流体粒子 · Trapcode" onclick="openVideo(this)">
+      <div class="work-card-bg" style="background: linear-gradient(135deg, #141018 0%, #181020 50%, #10101a 100%);"></div>
+      <div class="work-card-play"></div>
+      <div class="work-card-overlay">
+        <div class="work-card-tag">粒子特效</div>
+        <h3>Form 流体粒子</h3>
+        <div class="work-card-sub">Trapcode Form · 流体模拟</div>
+      </div>
+    </div>
+    <div class="work-card" data-video="古诗词流光垂帘.mp4" data-title="古诗词流光垂帘 · 文字动画" onclick="openVideo(this)">
+      <div class="work-card-bg" style="background: linear-gradient(135deg, #1a1410 0%, #181210 50%, #201810 100%);"></div>
+      <div class="work-card-play"></div>
+      <div class="work-card-overlay">
+        <div class="work-card-tag">古风特效</div>
+        <h3>古诗词流光垂帘</h3>
+        <div class="work-card-sub">文字动画 · 流光效果</div>
+      </div>
+    </div>
+    <div class="work-card" data-video="爱有来生(片段换脸).mp4" data-title="爱有来生 · AI换脸特效" onclick="openVideo(this)">
+      <div class="work-card-bg" style="background: linear-gradient(135deg, #101820 0%, #0d1520 50%, #12181a 100%);"></div>
+      <div class="work-card-play"></div>
+      <div class="work-card-overlay">
+        <div class="work-card-tag">AI 换脸</div>
+        <h3>爱有来生 · 换脸特效</h3>
+        <div class="work-card-sub">AI 驱动 · 影视级换脸</div>
+      </div>
+    </div>
+    <div class="work-card" data-video="磨砂玻璃制作商用广告特效.mp4" data-title="磨砂玻璃广告 · AE合成" onclick="openVideo(this)">
+      <div class="work-card-bg" style="background: linear-gradient(135deg, #181008 0%, #201008 50%, #1a1208 100%);"></div>
+      <div class="work-card-play"></div>
+      <div class="work-card-overlay">
+        <div class="work-card-tag">商业特效</div>
+        <h3>磨砂玻璃广告</h3>
+        <div class="work-card-sub">AE 合成 · 材质模拟</div>
+      </div>
+    </div>
+    <div class="work-card" data-video="魅力汝城.mp4" data-title="魅力汝城 · 乡村振兴宣传片" onclick="openVideo(this)">
+      <div class="work-card-bg" style="background: linear-gradient(135deg, #101418 0%, #0a1018 50%, #121820 100%);"></div>
+      <div class="work-card-play"></div>
+      <div class="work-card-overlay">
+        <div class="work-card-tag">乡村振兴</div>
+        <h3>魅力汝城</h3>
+        <div class="work-card-sub">宣传片 · 家乡纪录</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="section-tag">Skills</div>
+  <div class="skills-grid">
+    <div class="skill-item"><div class="skill-icon">🎬</div><div class="skill-name">After Effects</div><div class="skill-level">进阶 · 67+ 工程</div></div>
+    <div class="skill-item"><div class="skill-icon">🎥</div><div class="skill-name">Premiere Pro</div><div class="skill-level">进阶 · 32+ 工程</div></div>
+    <div class="skill-item"><div class="skill-icon">💎</div><div class="skill-name">Cinema 4D</div><div class="skill-level">进阶 · 13+ 工程</div></div>
+    <div class="skill-item"><div class="skill-icon">🤖</div><div class="skill-name">ComfyUI</div><div class="skill-level">AI 图像生成</div></div>
+    <div class="skill-item"><div class="skill-icon">⚡</div><div class="skill-name">电力工程管理</div><div class="skill-level">28 年经验</div></div>
+    <div class="skill-item"><div class="skill-icon">🛡️</div><div class="skill-name">安全管理</div><div class="skill-level">安全监察科主管</div></div>
+    <div class="skill-item"><div class="skill-icon">🏗️</div><div class="skill-name">项目管理</div><div class="skill-level">10KV 电网建设</div></div>
+    <div class="skill-item"><div class="skill-icon">🌾</div><div class="skill-name">乡村振兴</div><div class="skill-level">农网改造 · 驻村</div></div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact-section" id="contact">
+  <div class="section-tag">Connect</div>
+  <h2 class="serif">建立连接</h2>
+  <p>视觉创作合作 · 电力工程咨询 · 乡村振兴交流</p>
+  <div class="contact-links">
+    <a href="mailto:lihaitao@example.com" class="contact-link">📧 邮件联系</a>
+    <a href="#" class="contact-link">💬 微信交流</a>
+    <a href="#" class="contact-link">📱 视频号</a>
+  </div>
+</section>
+
+<footer>© 2025 李海涛 · 个人IP作品站</footer>
+
+<!-- Scripts -->
+<script>
+// === Video base path ===
+var VIDEO_BASE = 'videos/';
+
+// === Video modal ===
+function openVideo(card) {
+  var video = card.getAttribute('data-video');
+  var title = card.getAttribute('data-title');
+  var modal = document.getElementById('videoModal');
+  var modalVideo = document.getElementById('modalVideo');
+  var modalTitle = document.getElementById('modalTitle');
+  modalVideo.src = VIDEO_BASE + encodeURI(video);
+  modalTitle.textContent = title;
+  modal.classList.add('active');
+  modalVideo.play();
+}
+
+function closeVideo() {
+  var modal = document.getElementById('videoModal');
+  var modalVideo = document.getElementById('modalVideo');
+  modal.classList.remove('active');
+  modalVideo.pause();
+  modalVideo.src = '';
+}
+
+document.getElementById('modalBackdrop').addEventListener('click', closeVideo);
+document.getElementById('modalClose').addEventListener('click', closeVideo);
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeVideo(); });
+</script>
+<script>
+// === Nav scroll effect ===
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// === Hero particle canvas ===
+const canvas = document.getElementById('heroCanvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let mouseX = 0, mouseY = 0;
+
+function resizeCanvas() {
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+  constructor() {
+    this.reset();
+  }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 1.5 + 0.5;
+    this.speedX = (Math.random() - 0.5) * 0.3;
+    this.speedY = (Math.random() - 0.5) * 0.3;
+    this.opacity = Math.random() * 0.4 + 0.1;
+    this.opacitySpeed = (Math.random() - 0.5) * 0.005;
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    this.opacity += this.opacitySpeed;
+    if (this.opacity <= 0.05 || this.opacity >= 0.5) this.opacitySpeed *= -1;
+
+    // Gentle attraction to mouse
+    const dx = mouseX - this.x;
+    const dy = mouseY - this.y;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist < 200) {
+      this.x += dx * 0.001;
+      this.y += dy * 0.001;
+    }
+
+    if (this.x < -10 || this.x > canvas.width + 10 || this.y < -10 || this.y > canvas.height + 10) {
+      this.reset();
+    }
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(201,169,110,${this.opacity})`;
+    ctx.fill();
+  }
+}
+
+// Create particles
+for (let i = 0; i < 120; i++) {
+  particles.push(new Particle());
+}
+
+canvas.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Draw subtle connecting lines
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 80) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(201,169,110,${0.04 * (1 - dist / 80)})`;
+        ctx.stroke();
+      }
+    }
+  }
+
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animate);
+}
+animate();
+
+// === Scroll-triggered fade-in ===
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.timeline-item, .work-card, .skill-item, .stat').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
